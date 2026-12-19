@@ -2,13 +2,13 @@
 
 import { EncryptedPDFError, PDFDocument, type PDFDict, type PDFRef } from '@cantoo/pdf-lib'
 import { cutPage, drawBars, openStates } from './cut.ts'
-import { cleanFile, cleanFonts, cleanNotes, codesOf, placesOf, saysAny, sweep, type Place } from './file.ts'
+import { cleanFile, cleanFonts, cleanNotes, codesOf, placesOf, scrub, sweep, type Place } from './file.ts'
 import { hiddenIn, type Hidden, type Look } from './find.ts'
 import type { Font } from './fonts.ts'
 import { N } from './pdf.ts'
 import { blackenPicture, type Jpeg } from './pixels.ts'
 import { readPage, sizeOf, common, type Box, type Page } from './walk.ts'
-import { emOf, joined, within, wordsOf } from './words.ts'
+import { bare, emOf, joined, within, wordsOf } from './words.ts'
 
 export interface Opened {
   doc: PDFDocument
@@ -68,12 +68,20 @@ export function findingsOf(page: Page, index: number, look: Look | null): Findin
 
 export const findPlaces = (o: Opened): Promise<Place[]> => placesOf(o.doc, o.bytes)
 
+export interface Hit {
+  page: number
+  boxes: Box[]
+  text: string
+  /** It stands at the beginning of a word, not in the middle of one. */
+  starts: boolean
+}
+
 /** Where a name or number stands, on all pages. Finds it across spaces and line ends as well. */
-export function search(pages: readonly Page[], what: string): { page: number; boxes: Box[]; text: string }[] {
+export function search(pages: readonly Page[], what: string): Hit[] {
   const fold = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
   const want = fold(what).trim().split(/\s+/).filter(Boolean)
   if (!want.length) return []
-  const out: { page: number; boxes: Box[]; text: string }[] = []
+  const out: Hit[] = []
   pages.forEach((p, page) => {
     const words = wordsOf(p.glyphs)
     // One long string, with the place of each letter kept beside it.
@@ -98,7 +106,7 @@ export function search(pages: readonly Page[], what: string): { page: number; bo
         else byLine.push([g.box])
         y = g.y
       }
-      out.push({ page, boxes: byLine.map(joined), text: text.slice(at, at + needle.length) })
+      out.push({ page, starts: !/[\p{L}\p{N}]/u.test(text[at - 1] ?? ''), boxes: byLine.map(joined), text: text.slice(at, at + needle.length) })
     }
   })
   return out
@@ -154,6 +162,7 @@ export async function redact(bytes: Uint8Array, regions: ReadonlyMap<number, rea
   const list = doc.getPages()
   const out: PageReport[] = []
   const words = new Set<string>()
+  const add = (w: string) => bare(w) && words.add(bare(w))
   const cutPages = new Set<PDFRef>()
   let notes = 0
 
@@ -163,9 +172,9 @@ export async function redact(bytes: Uint8Array, regions: ReadonlyMap<number, rea
     if (!page || !read || !wanted.length) continue
     cutPages.add(page.ref)
     const seen = read.glyphs.filter((g) => wanted.some((r) => sizeOf(common(g.box, r)) > 0.3 * sizeOf(g.box)))
-    for (const w of wordsOf(seen)) words.add(w.text)
+    for (const w of wordsOf(seen)) add(w.text)
     const report = await cutPage(doc, page, read, wanted, { close: options.close }, (s, parts) => blackenPicture(doc.context, s, parts, options.jpeg))
-    for (const w of report.gone) words.add(w)
+    for (const w of report.gone) add(w)
     const pictured = [...new Set(report.giveUp)]
     if (pictured.length) {
       const photo = await options.photograph(index, wanted)
@@ -185,20 +194,32 @@ export async function redact(bytes: Uint8Array, regions: ReadonlyMap<number, rea
   if (options.notes) list.forEach((p, i) => regions.has(i) || (notes += cleanNotes(doc, p, [], false, true)))
 
   const all = [...words].filter((w) => w.replace(/[^\p{L}\p{N}]/gu, '').length > 2)
-  cleanFile(doc, all, cutPages)
+  notes += cleanFile(doc, all, cutPages)
   // Pictures are written into the document only now, and only then can be seen what nobody points to any more.
   await doc.flush()
   const letters = cleanFonts(doc, before)
+  scrub(doc, all)
   const swept = sweep(doc)
   const saved = await doc.save({ useObjectStreams: true, addDefaultPage: false, updateFieldAppearances: false })
   return { bytes: saved, pages: out, words: [...words], notes, letters, swept }
 }
 
-/** Pages of the new file on which a cut word can still be read, because nobody marked it there. */
-export function stillSaid(pages: readonly Page[], words: readonly string[]): { word: string; pages: number[] }[] {
-  const texts = pages.map((p) => wordsOf(p.glyphs).map((w) => w.text))
-  return words
-    .filter((w) => /[\p{L}\p{N}]{4}/u.test(w))
-    .map((word) => ({ word, pages: texts.flatMap((t, i) => (t.some((x) => saysAny(x, [word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')])) ? [i] : [])) }))
-    .filter((x) => x.pages.length)
+/** Pages of the new file on which a cut name can still be read, because nobody marked it there: whole names first, then their parts where they stand alone. */
+export function whereStill(pages: readonly Page[], words: readonly string[], phrases: readonly string[]): { word: string; pages: number[] }[] {
+  const taken = new Map<number, Box[]>()
+  const out: { word: string; pages: number[] }[] = []
+  const list = [...new Set([...phrases.map(bare).filter((p) => p.includes(' ')).sort((a, b) => b.length - a.length), ...words])]
+  for (const word of list) {
+    if (!/[\p{L}\p{N}]{3}/u.test(word)) continue
+    const on = new Set<number>()
+    for (const h of search(pages, word)) {
+      if (!h.starts) continue
+      const mine = taken.get(h.page) ?? []
+      if (h.boxes.every((b) => mine.some((t) => within(b, t) > 0.9))) continue
+      on.add(h.page)
+      taken.set(h.page, [...mine, ...h.boxes])
+    }
+    if (on.size) out.push({ word, pages: [...on] })
+  }
+  return out
 }

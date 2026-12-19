@@ -18,3 +18,4 @@ coverage/
 **/.impeccable/questions/
 **/.impeccable/mocks/
 **/.impeccable/review/
+web/public/pdfjs/

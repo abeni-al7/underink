@@ -169,6 +169,9 @@ export class Walker {
   readonly strange = new Set<string>()
   #fonts: Map<PDFDict, Font>
   #z = 0
+  #forms = new Map<PDFStream, { bytes: Uint8Array; ops: Op[] }>()
+  /** A small file can draw itself inside of itself so often that it would never end. */
+  #left = 4_000_000
   constructor(fonts: Map<PDFDict, Font>) {
     this.#fonts = fonts
   }
@@ -185,6 +188,11 @@ export class Walker {
   run(sheet: Sheet, ctm: Matrix, clip: Box, depth = 0, start?: Partial<State>): void {
     if (depth > 12) {
       this.strange.add('drawings inside drawings, too deep to follow')
+      return
+    }
+    this.#left -= sheet.ops.length + (sheet.form ? 400 : 0)
+    if (this.#left < 0) {
+      this.strange.add('more drawing commands than can be followed')
       return
     }
     const res = sheet.resources
@@ -460,14 +468,19 @@ export class Walker {
   }
 
   form(x: PDFStream, ctm: Matrix, clip: Box, outer: PDFDict | undefined, depth: number, start?: Partial<State>, from?: Sheet['from'], note?: number): void {
-    const bytes = bytesOf(x)
-    if (!bytes) {
-      this.strange.add('a drawing inside of the page could not be unpacked')
-      return
+    if (this.#left < 0) return
+    let read = this.#forms.get(x)
+    if (!read) {
+      const bytes = bytesOf(x)
+      if (!bytes) {
+        this.strange.add('a drawing inside of the page could not be unpacked')
+        return
+      }
+      this.#forms.set(x, (read = { bytes, ops: readOps(bytes) }))
     }
     const m = mul(matrixOf(numbersOf(get(x.dict, 'Matrix'))), ctm)
     const b = numbersOf(get(x.dict, 'BBox'))
-    this.run({ ops: readOps(bytes), bytes, resources: getDict(x.dict, 'Resources') ?? outer, form: x, ...(from && { from }), ...((note ?? from?.sheet.note) !== undefined && { note: note ?? from!.sheet.note! }) }, m, b.length === 4 ? common(clip, moved(boxFrom(b), m)) : clip, depth + 1, start)
+    this.run({ ...read, resources: getDict(x.dict, 'Resources') ?? outer, form: x, ...(from && { from }), ...((note ?? from?.sheet.note) !== undefined && { note: note ?? from!.sheet.note! }) }, m, b.length === 4 ? common(clip, moved(boxFrom(b), m)) : clip, depth + 1, start)
   }
 
   #font(d: PDFDict): Font {

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { PDFDict, PDFDocument, PDFRawStream, degrees, rgb, PDFName } from '@cantoo/pdf-lib'
 import { describe, expect, test } from 'vitest'
 import { bytesOf, contentOf, get } from '../src/pdf.ts'
-import { NeedsPassword, findPlaces, findingsOf, open, redact, saves, search, shadesOf, stillSaid, traces, type Box } from '../src/index.ts'
+import { NeedsPassword, findPlaces, findingsOf, open, redact, saves, search, shadesOf, traces, whereStill, type Box } from '../src/index.ts'
 import { readOps, write } from '../src/tokens.ts'
 import { black, how, line, note, save, sheet, str } from './make.ts'
 import { look, textOf } from './reader.ts'
@@ -53,6 +53,21 @@ describe('finding', () => {
     s.page.drawText('ignore this candidate', { x: 40, y: 100, size: 10, font: s.font, color: rgb(1, 1, 1) })
     s.page.drawText('beyond', { x: 40, y: 340, size: 10, font: s.font })
     expect((await findAll(await save(s.doc))).map((f) => [f.why, f.text])).toEqual([['same colour', 'ignore this candidate'], ['outside', 'beyond']])
+  })
+  test('words on a layer that is switched off', async () => {
+    const s = await sheet()
+    s.page.drawText('shown', { x: 40, y: 200, size: 12, font: s.font })
+    const { context } = s.doc
+    const layer = context.register(context.obj({ Type: 'OCG', Name: str('Draft') }))
+    s.doc.catalog.set(PDFName.of('OCProperties'), context.obj({ OCGs: [layer], D: { OFF: [layer] } }))
+    s.page.node.Resources()!.set(PDFName.of('Properties'), context.obj({ L1: layer }))
+    s.page.node.addContentStream(context.register(context.stream('/OC /L1 BDC')))
+    s.page.resetPosition()
+    const key = s.page.node.newFontDictionary('Extra', s.font.ref)
+    s.page.node.addContentStream(context.register(context.stream(`BT ${key} 12 Tf 40 150 Td (held back) Tj ET EMC`)))
+    const bytes = await save(s.doc)
+    expect((await findAll(bytes)).map((f) => [f.why, f.text])).toEqual([['not shown', 'held back']])
+    expect((await findPlaces(await open(bytes))).map((p) => [p.kind, p.name])).toEqual([['layer', 'Draft']])
   })
   test('a bar that is a note, which any reader can push aside', async () => {
     const s = await sheet()
@@ -164,7 +179,15 @@ describe('cutting', () => {
     expect(one).not.toContain('Ingrid')
     expect(one).toContain('Office of')
     expect(two).toContain('Ingrid')
-    expect(stillSaid((await open(r.bytes)).pages, r.words)).toEqual([{ word: 'Ingrid', pages: [1] }])
+    expect(whereStill((await open(r.bytes)).pages, r.words, [])).toEqual([{ word: 'Ingrid', pages: [1] }])
+  })
+
+  test('a name that stands elsewhere is told as a whole, and its part where it stands alone', async () => {
+    const s = await sheet()
+    line(s, 'Seen by Olga Hult. Later (Hult) left, Schult not.', 40, 200)
+    const o = await open(await save(s.doc))
+    expect(whereStill(o.pages, ['Olga', 'Hult'], ['Olga Hult,'])).toEqual([{ word: 'Olga Hult', pages: [0] }, { word: 'Hult', pages: [0] }])
+    expect(whereStill(o.pages, ['Olga'], ['Olga Hult'])).toEqual([{ word: 'Olga Hult', pages: [0] }])
   })
 
   test('pixels of a picture are painted over in the picture itself, and in its mask', async () => {
@@ -250,6 +273,7 @@ describe('the rest of the file', () => {
   test('notes, links, titles, bookmarks and attachments that repeat a cut word', async () => {
     const s = await sheet()
     line(s, 'Witness: Agneta Holm, born 1961', 40, 200)
+    line(s, 'Ask Agneta, then file', 40, 170)
     s.doc.setTitle('Statement of Agneta Holm')
     s.doc.setAuthor('K. Berg')
     note(s, { Subtype: 'Text', Rect: [300, 20, 320, 40], Contents: str('check Agneta again'), T: str('KB') })
@@ -259,10 +283,37 @@ describe('the rest of the file', () => {
     const bytes = await save(s.doc)
     const kinds = (await findPlaces(await open(bytes))).map((p) => p.kind)
     expect(kinds).toEqual(['note', 'note', 'title', 'title', 'attachment'])
-    const r = await redact(bytes, await marks(bytes, 'Agneta Holm'), how(bytes))
+    const r = await redact(bytes, await marks(bytes, 'Agneta Holm,', 'Agneta,'), how(bytes))
     const after = await open(r.bytes)
     expect((await findPlaces(after)).map((p) => [p.kind, p.text])).toEqual([['note', 'looks fine']])
     for (const w of ['Agneta', 'agneta', 'Berg']) expect(traces(after.doc, [w])).toEqual([])
+  })
+
+  test('a cut word in the name of a layer, in a place to jump to, and in the second reading of another page', async () => {
+    const s = await sheet()
+    line(s, 'Witness: Agneta Holm', 40, 200)
+    const two = s.doc.addPage([420, 300])
+    const { context, catalog } = s.doc
+    const layer = context.register(context.obj({ Type: 'OCG', Name: str('Agneta draft') }))
+    catalog.set(PDFName.of('OCProperties'), context.obj({ OCGs: [layer], D: {} }))
+    catalog.set(PDFName.of('Names'), context.obj({ Dests: { Names: [str('holm-agneta'), [two.ref, 'Fit']] } }))
+    two.node.addContentStream(context.register(context.stream('/Span <</ActualText (said Agneta) /MCID 3>> BDC 0 0 5 5 re f EMC')))
+    const bytes = await save(s.doc)
+    expect(traces((await open(bytes)).doc, ['Agneta'])).toEqual(['Agneta'])
+    const r = await redact(bytes, await marks(bytes, 'Agneta'), how(bytes))
+    expect(traces((await open(r.bytes)).doc, ['Agneta', 'agneta'])).toEqual([])
+    expect(await drawing(r.bytes, 1)).toMatch(/\/MCID 3>> BDC/)
+  })
+
+  test('a drawing that contains itself many times comes to an end', async () => {
+    const s = await sheet()
+    const { context } = s.doc
+    const self = context.nextRef()
+    context.assign(self, context.stream('/X Do '.repeat(30), { Type: 'XObject', Subtype: 'Form', BBox: [0, 0, 9, 9], Resources: { XObject: { X: self } } }))
+    s.page.node.setXObject(PDFName.of('X'), self)
+    s.page.node.addContentStream(context.register(context.stream('/X Do')))
+    const o = await open(await save(s.doc))
+    expect([...o.pages[0]!.strange].length).toBeGreaterThan(0)
   })
 
   test('what is written in a form field goes with its field', async () => {

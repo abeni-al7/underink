@@ -1,13 +1,14 @@
 // The parts of a file that are not on any page: older versions, notes, form fields, titles, attachments, and what the fonts remember.
 
-import { PDFArray, PDFDict, PDFDocument, PDFName, PDFRawStream, PDFRef, PDFStream, PDFString, PDFHexString, type PDFContext, type PDFObject, type PDFPage } from '@cantoo/pdf-lib'
-import { SAID } from './cut.ts'
+import { PDFArray, PDFDict, PDFDocument, PDFName, PDFRef, PDFStream, PDFString, PDFHexString, type PDFContext, type PDFObject, type PDFPage } from '@cantoo/pdf-lib'
+import { SAID, lines } from './cut.ts'
 import { fontOf, readCMap, type Font } from './fonts.ts'
 import { cmapOf, emptyGlyphs } from './glyf.ts'
-import { bytesOf, dictOf, get, getDict, listOf, nameOf, numberOf, textOf, N } from './pdf.ts'
+import { bytesOf, contentOf, dictOf, get, getDict, listOf, nameOf, numberOf, textOf, N } from './pdf.ts'
 import { pack } from './pixels.ts'
 import { common, readPage, rectOf, sizeOf, type Box } from './walk.ts'
-import { sayWords, wordsOf } from './words.ts'
+import { isBytes, readOps, write, type Dict } from './tokens.ts'
+import { longEnough, sayWords, wordsOf } from './words.ts'
 
 export type PlaceKind = 'revision' | 'note' | 'field' | 'title' | 'bookmark' | 'attachment' | 'script' | 'alternative' | 'signature' | 'layer' | 'thumbnail'
 export interface Place {
@@ -184,8 +185,9 @@ function dropField(doc: PDFDocument, widget: PDFDict): void {
 }
 
 /** Everything that is not on a page. Texts that repeat one of the cut words go, and the parts that nobody sees go in any case. */
-export function cleanFile(doc: PDFDocument, words: readonly string[], cutPages: ReadonlySet<PDFRef>): void {
+export function cleanFile(doc: PDFDocument, words: readonly string[], cutPages: ReadonlySet<PDFRef>): number {
   const { catalog, context } = doc
+  let gone = 0
   for (const k of ['Metadata', 'PieceInfo', 'OpenAction', 'AA', 'SpiderInfo', 'Legal', 'Perms', 'DSS', 'Collection', 'AF', 'Threads']) catalog.delete(N(k))
   delete context.trailerInfo.Info
   delete context.trailerInfo.ID
@@ -209,6 +211,7 @@ export function cleanFile(doc: PDFDocument, words: readonly string[], cutPages: 
       if (kind === 'FileAttachment' || (words.length && saysAny(decodeURIComponentSafe(said), words))) {
         if (kind === 'Widget') dropField(doc, d)
         list.remove(i)
+        if (kind !== 'Popup') gone++
         continue
       }
       for (const k of ['AA', 'RC', 'PieceInfo', 'AF']) d.delete(N(k))
@@ -226,6 +229,7 @@ export function cleanFile(doc: PDFDocument, words: readonly string[], cutPages: 
   // Names of places to jump to are often made from headings.
   const dests = getDict(catalog, 'Dests')
   for (const [k] of dests?.entries() ?? []) if (saysAny(k.decodeText(), words)) dests!.delete(k)
+  return gone
 }
 const decodeURIComponentSafe = (s: string) => {
   try {
@@ -235,18 +239,71 @@ const decodeURIComponentSafe = (s: string) => {
   }
 }
 
+/** Goes through every text of the file that is not on a page, and takes the cut words out of those that remain: names of layers, of places to jump to, of fields. */
+export function scrub(doc: PDFDocument, words: readonly string[]): number {
+  const { context } = doc
+  const list = words.filter(longEnough)
+  let changed = 0
+  const bad = (o: PDFObject | undefined) => (o instanceof PDFString || o instanceof PDFHexString) && saysAny(textOf(o) ?? '', list)
+  const visit = (o: PDFObject): void => {
+    if (o instanceof PDFArray) {
+      for (let i = 0; i < o.size(); i++) {
+        const x = o.get(i)
+        if (bad(x)) {
+          o.set(i, PDFString.of('(redacted)'))
+          changed++
+        } else if (!(x instanceof PDFRef)) visit(x)
+      }
+    } else if (o instanceof PDFDict) {
+      for (const [k, v] of o.entries()) {
+        if (['Metadata', 'PieceInfo'].includes(k.decodeText())) o.delete(k)
+        else if (bad(v)) {
+          o.set(k, PDFString.of('(redacted)'))
+          changed++
+        } else if (!(v instanceof PDFRef)) visit(v)
+      }
+    } else if (o instanceof PDFStream) visit(o.dict)
+  }
+  for (const [ref, o] of context.enumerateIndirectObjects()) {
+    if (bad(o)) {
+      context.assign(ref, PDFString.of('(redacted)'))
+      changed++
+    } else visit(o)
+  }
+  // The second reading of a part of a page can repeat a word that is cut on another page.
+  for (const page of doc.getPages()) {
+    const contents = page.node.get(N('Contents'))
+    const { bytes, broken } = contentOf(context, contents instanceof PDFRef ? context.lookup(contents) : contents)
+    if (broken || !SAID.some((k) => find(bytes, `/${k}`) >= 0)) continue
+    const ops = readOps(bytes)
+    const parts: Uint8Array[] = []
+    let touched = false
+    for (const o of ops) {
+      const d = o.args[1]
+      const says = o.op === 'BDC' && d instanceof Map && SAID.some((k) => isBytes(d.get(k)) && saysAny(textOf(PDFHexString.of(write(d.get(k)!).slice(1, -1))) ?? '', list))
+      touched ||= says
+      parts.push(says ? new TextEncoder().encode(`${write(o.args[0]!)} ${write(new Map([...(d as Dict)].filter(([k]) => !SAID.includes(k))))} BDC`) : bytes.subarray(o.from, o.to))
+    }
+    if (!touched) continue
+    changed++
+    page.node.set(N('Contents'), context.register(pack(context, lines(parts), context.obj({}) as PDFDict)))
+  }
+  return changed
+}
+
 const hexOf = (v: number, size: number) => v.toString(16).padStart(size * 2, '0')
 const unicodeHex = (s: string) => Array.from({ length: s.length }, (_, i) => hexOf(s.charCodeAt(i), 2)).join('')
 
 /** Makes the fonts forget letters that no page uses any more. Gives back letters that only the cut words had and that a font still holds. */
 export function cleanFonts(doc: PDFDocument, before: ReadonlyMap<PDFDict, ReadonlySet<number>>): string[] {
   const { context } = doc
+  // A page that is not understood may use any letter. Then nothing is taken out, and what may be left is told.
+  let sure = true
   const used = new Map<PDFDict, Map<number, number>>()
   const cache = new Map<PDFDict, Font>()
   for (const p of doc.getPages()) {
     const page = readPage(doc, p, cache)
-    // A drawing that is not understood may use any letter.
-    if (page.strange.size) return []
+    if (page.strange.size) sure = false
     const dictOfFont = new Map([...cache].map(([d, f]) => [f, d]))
     for (const g of page.glyphs) {
       const d = dictOfFont.get(g.show.font)!
@@ -265,7 +322,7 @@ export function cleanFonts(doc: PDFDocument, before: ReadonlyMap<PDFDict, Readon
     const letter = (c: number) => reader.read(composite ? Uint8Array.of(c >> 8, c & 255) : Uint8Array.of(c))[0]?.text ?? ''
     const lost = [...codes].filter((c) => !now.has(c))
     const unicode = bytesOf(get(font, 'ToUnicode'))
-    if (unicode && lost.length) {
+    if (sure && unicode && lost.length) {
       const map = readCMap(unicode).text
       const size = composite ? 2 : 1
       const rows = [...map].filter(([c]) => now.has(c)).map(([c, t]) => `<${hexOf(c, now.get(c) ?? size)}> <${unicodeHex(t)}>`)
@@ -273,17 +330,17 @@ export function cleanFonts(doc: PDFDocument, before: ReadonlyMap<PDFDict, Readon
       for (let i = 0; i < rows.length; i += 100) text += `${Math.min(100, rows.length - i)} beginbfchar\n${rows.slice(i, i + 100).join('\n')}\nendbfchar\n`
       font.set(N('ToUnicode'), context.register(pack(context, new TextEncoder().encode(`${text}endcmap end end`), context.obj({}) as PDFDict)))
     }
-    if (!composite && get(font, 'Widths') && lost.length) {
+    if (sure && !composite && get(font, 'Widths') && lost.length) {
       const first = numberOf(get(font, 'FirstChar')) ?? 0
       font.set(N('Widths'), context.obj(listOf(get(font, 'Widths')).map((w, i) => (now.has(first + i) ? (numberOf(w) ?? 0) : 0))))
     }
-    if (composite && child && get(child, 'W') && lost.length && nameOf(get(font, 'Encoding')) === 'Identity-H') child.set(N('W'), context.obj([...now.keys()].sort((a, b) => a - b).flatMap((c) => [c, [Math.round(reader.widthOf(c) * 1e6) / 1e3]])))
+    if (sure && composite && child && get(child, 'W') && lost.length && nameOf(get(font, 'Encoding')) === 'Identity-H') child.set(N('W'), context.obj([...now.keys()].sort((a, b) => a - b).flatMap((c) => [c, [Math.round(reader.widthOf(c) * 1e6) / 1e3]])))
     info?.delete(N('CharSet'))
     info?.delete(N('CIDSet'))
 
     const program = ['FontFile2', 'FontFile3', 'FontFile'].map((k) => get(info, k)).find((x) => x instanceof PDFStream)
     if (!program || !info) continue
-    const entry = programs.get(program) ?? { gids: new Set<number>(), certain: true, holders: [], lost: new Set<string>() }
+    const entry = programs.get(program) ?? { gids: new Set<number>(), certain: sure, holders: [], lost: new Set<string>() }
     programs.set(program, entry)
     entry.holders.push(info)
     for (const c of lost) entry.lost.add(letter(c))
@@ -357,26 +414,48 @@ export function sweep(doc: PDFDocument): number {
   return gone
 }
 
-/** Looks for words in every unpacked stream and every string of a file, in the ways in which a file can write them. */
+/**
+ * Looks for words outside of the pages: in every text of every object, and in every stream that is neither a page, a drawing, a picture nor
+ * a font. Capitals do not matter. The text on the pages is checked by reading the pages.
+ */
 export function traces(doc: PDFDocument, words: readonly string[]): string[] {
+  const { context } = doc
   const found = new Set<string>()
-  const targets = words.filter((w) => w.length >= 4)
+  const targets = words.filter(longEnough).map((w) => [w, flat(w)] as const)
   const look = (text: string) => {
-    for (const w of targets) if (text.includes(w)) found.add(w)
+    const t = flat(text)
+    for (const [w, f] of targets) if (t.includes(f)) found.add(w)
   }
+  const drawn = new Set<PDFObject | undefined>()
+  const draws = (o: PDFObject | undefined) => {
+    const x = o instanceof PDFRef ? context.lookup(o) : o
+    if (x instanceof PDFArray) x.asArray().forEach(draws)
+    else drawn.add(x)
+  }
+  for (const p of doc.getPages()) draws(p.node.get(N('Contents')))
   const visit = (o: PDFObject): void => {
     if (o instanceof PDFString || o instanceof PDFHexString) look(textOf(o) ?? '')
     else if (o instanceof PDFArray) o.asArray().forEach(visit)
-    else if (o instanceof PDFDict) o.entries().forEach(([, v]) => visit(v))
-    else if (o instanceof PDFStream) {
+    else if (o instanceof PDFDict) {
+      for (const [, g] of getDict(o, 'CharProcs')?.entries() ?? []) draws(g)
+      o.entries().forEach(([, v]) => visit(v))
+    } else if (o instanceof PDFStream) {
       visit(o.dict)
-      if (nameOf(get(o.dict, 'Subtype')) === 'Image' || get(o.dict, 'Length1') || /Type1C|OpenType/.test(nameOf(get(o.dict, 'Subtype')) ?? '')) return
-      const b = o instanceof PDFRawStream ? bytesOf(o) : null
+      const kind = nameOf(get(o.dict, 'Subtype')) ?? ''
+      if (/^(Image|Type1C|CIDFontType0C|OpenType)$/.test(kind) || get(o.dict, 'Length1')) return
+      const b = bytesOf(o)
       if (!b) return
-      look(new TextDecoder('latin1').decode(b))
+      if (drawn.has(o) || kind === 'Form') {
+        // Texts that a drawing carries beside what it paints.
+        for (const op of readOps(b)) {
+          const d = op.args[1]
+          if (op.op === 'BDC' && d instanceof Map) for (const v of d.values()) if (isBytes(v)) look(textOf(PDFHexString.of(write(v).slice(1, -1))) ?? '')
+        }
+      } else look(new TextDecoder('latin1').decode(b).replace(/\/[^\s/<>[\]()]+/g, ' '))
     }
   }
-  for (const [, o] of doc.context.enumerateIndirectObjects()) visit(o)
+  for (const [, o] of context.enumerateIndirectObjects()) if (o instanceof PDFDict) for (const [, g] of getDict(o, 'CharProcs')?.entries() ?? []) draws(g)
+  for (const [, o] of context.enumerateIndirectObjects()) visit(o)
   return [...found]
 }
 

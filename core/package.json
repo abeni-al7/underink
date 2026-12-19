@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./words": "./src/words.ts"
   },
   "scripts": {
     "test": "vitest run --testTimeout=60000",

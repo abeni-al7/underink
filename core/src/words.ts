@@ -65,3 +65,9 @@ export function sayWords(words: readonly Word[]): string {
 
 /** The part of a box that lies inside another, from 0 to 1. */
 export const within = (a: Box, b: Box): number => sizeOf(common(a, b)) / Math.max(1e-9, sizeOf(a))
+
+/** A word without the marks round it: a name is the same name with a comma behind it. */
+export const bare = (word: string): string => word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
+
+/** Shorter words turn up by chance in dates and numbers, and say nothing there. */
+export const longEnough = (word: string): boolean => word.length >= 4

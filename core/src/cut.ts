@@ -343,7 +343,7 @@ function tidy(bytes: Uint8Array, resources: PDFDict, context: PDFContext): Uint8
   return lines(parts)
 }
 
-function lines(parts: readonly Uint8Array[]): Uint8Array {
+export function lines(parts: readonly Uint8Array[]): Uint8Array {
   const out = new Uint8Array(parts.reduce((s, p) => s + p.length + 1, 0)).fill(10)
   let at = 0
   for (const p of parts) {

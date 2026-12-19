@@ -23,6 +23,8 @@ export type Why =
   | 'same colour'
   /** The text layer behind a scan. The picture is blacked out, the layer is not. */
   | 'scan layer'
+  /** Held back: on a layer that is switched off, or cut off by a frame. */
+  | 'not shown'
   /** Outside of the part of the page that is shown. */
   | 'outside'
 
@@ -95,6 +97,13 @@ export function coverOf(page: Page, g: Glyph): Cover | undefined {
   return undefined
 }
 
+/** A mark like a comma can stick out from a bar that covers the word before it. */
+function seen(page: Page, g: Glyph, look: Look | null): boolean {
+  if (/[\p{L}\p{N}]/u.test(g.text)) return false
+  const cover = coverOf(page, g)
+  return !!look && !!cover && within(g.box, cover.box) < 0.5
+}
+
 function whyOf(page: Page, g: Glyph, look: Look | null): Why | null {
   if (!/[\p{L}\p{N}]/u.test(g.text) && g.text) return null
   const { view } = page
@@ -114,7 +123,8 @@ function whyOf(page: Page, g: Glyph, look: Look | null): Why | null {
   const { mode, colour } = g.show
   // Invisible text over an empty part of the page is only noise from the reading of a scan. Over a black part it is what was blacked out.
   if (mode === 3 || mode === 7) return s.bright < 110 ? 'scan layer' : null
-  if (!colour || Math.abs(light(colour) * 255 - s.dark) > 2 * FLAT) return null
+  if (!colour) return null
+  if (Math.abs(light(colour) * 255 - s.dark) > 2 * FLAT) return Math.abs(light(colour) * 255 - s.bright) > 3 * FLAT && g.text ? 'not shown' : null
   // A thin letter can fill the place that was looked at. Then its sides tell.
   const ink = inkOf(g)
   const side = 0.15 * emOf(g)
@@ -141,8 +151,10 @@ export function hiddenIn(page: Page, look: Look | null): Hidden[] {
     const first = why.find((x) => x)
     if (!first || !letters.length || hits.length < Math.min(2, letters.length) || hits.length < 0.34 * letters.length) return end()
     // Where a pattern runs over the bar, some letters look like ink. What lies under the same bar is hidden with the rest.
-    if (first === 'covered' || first === 'note') hits.splice(0, hits.length, ...w.glyphs.filter((g, i) => why[i] || coverOf(page, g)))
-    const part = hits.length === letters.length ? w : { text: hits.map((g) => g.text).join(''), glyphs: hits, box: joined(hits.map((g) => g.box)) }
+    if (first === 'covered' || first === 'note') hits.splice(0, hits.length, ...w.glyphs.filter((g, i) => why[i] || (coverOf(page, g) && !seen(page, g, look))))
+    const part = first !== 'covered' && first !== 'note' && hits.length > 0.6 * letters.length ? w : { text: hits.map((g) => g.text).join(''), glyphs: hits, box: joined(hits.map((g) => g.box)) }
+    // One letter that a font fails to draw is no secret. A word of which nothing shows may be one.
+    if (first === 'not shown' && (hits.length < letters.length || letters.length < 2)) return end()
     const last = run.at(-1)
     if (last && (last.why !== first || last.index !== index - 1)) end()
     run.push({ word: part, why: first, index })
