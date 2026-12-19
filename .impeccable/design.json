@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T05:35:01Z",
+  "title": "Design System: Underink",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Envelope Ink",
+        "canonical": "#17406b",
+        "tonalRamp": [
+          "oklch(15% 0.039 252)",
+          "oklch(26% 0.061 252)",
+          "oklch(38% 0.083 252)",
+          "oklch(50% 0.087 252)",
+          "oklch(61% 0.087 252)",
+          "oklch(72% 0.07 252)",
+          "oklch(84% 0.044 252)",
+          "oklch(95% 0.017 252)"
+        ]
+      },
+      "ink-deep": {
+        "role": "primary",
+        "displayName": "Deep Ink",
+        "canonical": "#0f2d4d",
+        "tonalRamp": [
+          "oklch(15% 0.031 252)",
+          "oklch(26% 0.048 252)",
+          "oklch(38% 0.065 252)",
+          "oklch(50% 0.069 252)",
+          "oklch(61% 0.069 252)",
+          "oklch(72% 0.055 252)",
+          "oklch(84% 0.034 252)",
+          "oklch(95% 0.014 252)"
+        ]
+      },
+      "ink-soft": {
+        "role": "primary",
+        "displayName": "Thin Ink",
+        "canonical": "#d3dfea",
+        "tonalRamp": [
+          "oklch(15% 0.009 246)",
+          "oklch(26% 0.014 246)",
+          "oklch(38% 0.019 246)",
+          "oklch(50% 0.02 246)",
+          "oklch(61% 0.02 246)",
+          "oklch(72% 0.016 246)",
+          "oklch(84% 0.01 246)",
+          "oklch(95% 0.004 246)"
+        ]
+      },
+      "ink-off": {
+        "role": "primary",
+        "displayName": "Faded Ink",
+        "canonical": "#5d7590",
+        "tonalRamp": [
+          "oklch(15% 0.023 252)",
+          "oklch(26% 0.036 252)",
+          "oklch(38% 0.048 252)",
+          "oklch(50% 0.051 252)",
+          "oklch(61% 0.051 252)",
+          "oklch(72% 0.041 252)",
+          "oklch(84% 0.025 252)",
+          "oklch(95% 0.01 252)"
+        ]
+      },
+      "label": {
+        "role": "secondary",
+        "displayName": "Registered Label",
+        "canonical": "#b93a10",
+        "tonalRamp": [
+          "oklch(15% 0.072 37)",
+          "oklch(26% 0.112 37)",
+          "oklch(38% 0.152 37)",
+          "oklch(50% 0.16 37)",
+          "oklch(61% 0.16 37)",
+          "oklch(72% 0.128 37)",
+          "oklch(84% 0.08 37)",
+          "oklch(95% 0.032 37)"
+        ]
+      },
+      "label-soft": {
+        "role": "secondary",
+        "displayName": "Label Paper",
+        "canonical": "#fdeee7",
+        "tonalRamp": [
+          "oklch(15% 0.008 47)",
+          "oklch(26% 0.013 47)",
+          "oklch(38% 0.018 47)",
+          "oklch(50% 0.019 47)",
+          "oklch(61% 0.019 47)",
+          "oklch(72% 0.015 47)",
+          "oklch(84% 0.009 47)",
+          "oklch(95% 0.004 47)"
+        ]
+      },
+      "desk": {
+        "role": "neutral",
+        "displayName": "Pale Envelope",
+        "canonical": "#dfe7ee",
+        "tonalRamp": [
+          "oklch(15% 0.006 244)",
+          "oklch(26% 0.009 244)",
+          "oklch(38% 0.012 244)",
+          "oklch(50% 0.013 244)",
+          "oklch(61% 0.013 244)",
+          "oklch(72% 0.01 244)",
+          "oklch(84% 0.006 244)",
+          "oklch(95% 0.003 244)"
+        ]
+      },
+      "desk-hover": {
+        "role": "neutral",
+        "displayName": "Pressed Envelope",
+        "canonical": "#cfdbe6",
+        "tonalRamp": [
+          "oklch(15% 0.009 246)",
+          "oklch(26% 0.014 246)",
+          "oklch(38% 0.019 246)",
+          "oklch(50% 0.02 246)",
+          "oklch(61% 0.02 246)",
+          "oklch(72% 0.016 246)",
+          "oklch(84% 0.01 246)",
+          "oklch(95% 0.004 246)"
+        ]
+      },
+      "desk-line": {
+        "role": "neutral",
+        "displayName": "Fold Line",
+        "canonical": "#b4c4d3",
+        "tonalRamp": [
+          "oklch(15% 0.012 246)",
+          "oklch(26% 0.019 246)",
+          "oklch(38% 0.026 246)",
+          "oklch(50% 0.028 246)",
+          "oklch(61% 0.028 246)",
+          "oklch(72% 0.022 246)",
+          "oklch(84% 0.014 246)",
+          "oklch(95% 0.006 246)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Letter Ink",
+        "canonical": "#10202e",
+        "tonalRamp": [
+          "oklch(15% 0.016 246)",
+          "oklch(26% 0.024 246)",
+          "oklch(38% 0.033 246)",
+          "oklch(50% 0.035 246)",
+          "oklch(61% 0.035 246)",
+          "oklch(72% 0.028 246)",
+          "oklch(84% 0.017 246)",
+          "oklch(95% 0.007 246)"
+        ]
+      },
+      "text-2": {
+        "role": "neutral",
+        "displayName": "Second Ink",
+        "canonical": "#46596b",
+        "tonalRamp": [
+          "oklch(15% 0.017 247)",
+          "oklch(26% 0.026 247)",
+          "oklch(38% 0.036 247)",
+          "oklch(50% 0.038 247)",
+          "oklch(61% 0.038 247)",
+          "oklch(72% 0.03 247)",
+          "oklch(84% 0.019 247)",
+          "oklch(95% 0.008 247)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The name of the app in the header."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Headings in the panel and the report."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Buttons at the foot of the panel."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, the file name and report lines."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons, tools and words in rows."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Reasons, explanations, counts and page numbers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "page-on-desk",
+        "value": "0 6px 18px -6px rgb(15 45 77 / 0.35)",
+        "purpose": "Under the large page, and nowhere else."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Hidden words appear over 0.9s from opacity 0 and a blur of 3px. Only when reduced motion is not asked for."
+      },
+      {
+        "name": "control-change",
+        "value": "0.15s ease",
+        "purpose": "Background and text colour of the main, open, example and tool buttons. Removed with reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-columns",
+        "value": "1180px"
+      },
+      {
+        "name": "one-column",
+        "value": "860px"
+      },
+      {
+        "name": "phone",
+        "value": "480px"
+      },
+      {
+        "name": "small-phone",
+        "value": "359px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The next step, alone at the foot of the panel.",
+      "html": "<button class=\"ds-primary\">Make the copy</button>",
+      "css": ".ds-primary { border: 0; border-radius: var(--r); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; font-family: var(--font); font-size: 1.0625rem; font-weight: 650; transition: background 0.15s; background: var(--ink); color: #fff; } .ds-primary:hover:not(:disabled) { background: var(--ink-deep); } .ds-primary:disabled { background: #5d7590; cursor: default; } .ds-primary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Second Button",
+      "kind": "button",
+      "refersTo": "button-second",
+      "description": "Saves a copy that still has readable words in it.",
+      "html": "<button class=\"ds-second\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/></svg>Save it with them in</button>",
+      "css": ".ds-second { border: 0; border-radius: var(--r); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; font-family: var(--font); font-size: 1.0625rem; font-weight: 650; transition: background 0.15s; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); } .ds-second:hover { background: var(--ink-soft); } .ds-second:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Open Button",
+      "kind": "button",
+      "refersTo": "button-open",
+      "description": "White on the printed header.",
+      "html": "<div class=\"ds-head\"><button class=\"ds-open\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 12v6\"/><path d=\"m15 15-3-3-3 3\"/></svg>Open a PDF</button></div>",
+      "css": ".ds-head { padding: 10px 16px; background: var(--ink) url('/tint-dark.svg') 0 0 / 34px; } .ds-open { border: 0; border-radius: var(--r); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; background: #fff; color: var(--ink); font-family: var(--font); font-size: var(--s-body); font-weight: 600; transition: background 0.15s; } .ds-open:hover { background: var(--ink-soft); } .ds-open:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "A step back or a shortcut.",
+      "html": "<button class=\"ds-quiet\">Back to the marks</button>",
+      "css": ".ds-quiet { border: 0; background: none; cursor: pointer; min-height: 32px; color: var(--ink); font-family: var(--font); font-size: var(--s-body); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } .ds-quiet:hover { text-decoration-thickness: 2px; } @media (max-width: 860px) { .ds-quiet { min-height: 44px; } } .ds-quiet:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Two-way Switch",
+      "kind": "nav",
+      "refersTo": "segment",
+      "description": "Words or Box, Before or Copy.",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"Which file\"><button aria-pressed=\"false\">Before</button><button aria-pressed=\"true\">Copy</button></div>",
+      "css": ".ds-seg { display: inline-flex; padding: 2px; border-radius: var(--r); background: #cad7e3; } .ds-seg button { border: 0; border-radius: var(--r); background: none; cursor: pointer; min-height: 36px; padding: 0 12px; color: var(--text); font-family: var(--font); font-size: var(--s-body); font-weight: 600; transition: background 0.15s, color 0.15s; } .ds-seg button:hover { background: #cfdbe6; } .ds-seg button[aria-pressed='true'] { background: #fff; color: var(--ink); } @media (max-width: 860px) { .ds-seg button { min-height: 44px; } } .ds-seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Light Switch",
+      "kind": "button",
+      "refersTo": "tool-button-on",
+      "description": "Shows or covers the hidden words on the page.",
+      "html": "<button class=\"ds-light\" aria-pressed=\"true\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/></svg>Hold to the light</button>",
+      "css": ".ds-light { border: 0; border-radius: var(--r); background: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 12px; color: var(--text); font-family: var(--font); font-size: var(--s-body); font-weight: 600; transition: background 0.15s, color 0.15s; } .ds-light:hover { background: #cfdbe6; } .ds-light[aria-pressed='true'] { background: var(--ink); color: #fff; } .ds-light[aria-pressed='true']:hover { background: var(--ink-deep); } .ds-light:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Finds a name on all pages and marks it.",
+      "html": "<div class=\"ds-search\"><label for=\"ds-what\">A name or number, on all pages</label><div class=\"ds-field\"><input id=\"ds-what\" value=\"Solvang\"><button><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/></svg>Mark all</button></div></div>",
+      "css": ".ds-search { font-family: var(--font); font-size: var(--s-body); color: var(--text); } .ds-search label { display: block; padding-bottom: 4px; } .ds-field { display: flex; } .ds-field input { flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1.5px solid #6d8196; border-right: 0; border-radius: var(--r) 0 0 var(--r); background: #fff; font: inherit; color: inherit; } .ds-field button { border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 0 var(--r) var(--r) 0; background: var(--ink); color: #fff; font-family: var(--font); font-size: var(--s-body); font-weight: 600; } .ds-field button:hover { background: var(--ink-deep); } .ds-field :is(input, button):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Hidden Word Rows",
+      "kind": "custom",
+      "refersTo": "mark-toggle",
+      "description": "A word that can still be read, before and after it is marked.",
+      "html": "<ul class=\"ds-rows\"><li><button class=\"ds-say\"><span class=\"ds-word\">Pelle Aas</span><span class=\"ds-why\">Page 2, in the colour of the paper behind it</span></button><button class=\"ds-toggle\" aria-pressed=\"false\">Mark</button></li><li class=\"ds-marked\"><button class=\"ds-say\"><span class=\"ds-word\">Idris Quist</span><span class=\"ds-why\">Page 1, under a bar</span></button><button class=\"ds-toggle\" aria-pressed=\"true\">Marked</button></li></ul>",
+      "css": ".ds-rows { list-style: none; margin: 0; padding: 0; background: var(--paper); font-family: var(--font); font-size: var(--s-body); line-height: 1.5; } .ds-rows li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--ink-soft); } .ds-rows li:last-child { border-bottom: 1px solid var(--ink-soft); } .ds-say { border: 0; background: none; cursor: pointer; font: inherit; display: grid; flex: 1; min-width: 0; min-height: 52px; align-content: center; padding: 6px 0; text-align: left; } .ds-word { overflow: hidden; color: var(--label); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; } .ds-marked .ds-word { color: var(--text); } .ds-say:hover .ds-word { text-decoration: underline; text-underline-offset: 3px; } .ds-why { color: var(--text-2); font-size: var(--s-small); } .ds-toggle { flex: none; cursor: pointer; min-width: 84px; min-height: 40px; border: 1.5px solid var(--ink); border-radius: var(--r); background: none; color: var(--ink); font-family: var(--font); font-size: var(--s-body); font-weight: 600; } .ds-toggle:hover { background: var(--ink-soft); } .ds-toggle[aria-pressed='true'] { background: var(--ink) url('/tint-dark.svg') 0 0 / 30px; color: #fff; } @media (max-width: 860px) { .ds-toggle { min-height: 44px; } } .ds-rows button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Page Button",
+      "kind": "nav",
+      "refersTo": "page-button-current",
+      "description": "One page of the file, with the count of hidden words not marked yet.",
+      "html": "<button class=\"ds-page\" aria-current=\"page\" aria-label=\"Page 2, 3 still readable\"><span class=\"ds-thumb\"></span><span class=\"ds-n\">2</span><span class=\"ds-count\">3</span></button>",
+      "css": ".ds-page { position: relative; display: grid; justify-items: center; gap: 2px; width: 87px; padding: 8px 8px 4px; border: 0; border-radius: var(--r); background: none; color: var(--text); font-family: var(--font); cursor: pointer; } .ds-page:hover { background: #cfdbe6; } .ds-page[aria-current] { background: var(--ink); color: #fff; } .ds-thumb { box-sizing: border-box; width: 62px; height: 88px; background: var(--paper); border: 1px solid var(--desk-line); } .ds-n { font-size: var(--s-small); font-weight: 600; line-height: 1.5; } .ds-count { position: absolute; top: 3px; right: 3px; box-sizing: border-box; min-width: 22px; padding: 0 5px; border-radius: var(--r); background: var(--label); color: #fff; font-size: var(--s-small); font-weight: 700; line-height: 22px; text-align: center; } .ds-page:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "The Mark",
+      "kind": "custom",
+      "description": "Found, marked in the light, and marked on the desk.",
+      "html": "<svg class=\"ds-mark\" width=\"330\" height=\"26\" viewBox=\"0 0 330 26\" role=\"img\" aria-label=\"A found word, the same word marked, and the mark with the light off\"><defs><pattern id=\"ds-tint\" width=\"48\" height=\"48\" patternUnits=\"userSpaceOnUse\" patternTransform=\"scale(0.6)\"><path class=\"ds-lines\" d=\"M0.0,-6.00 1.0,-5.33 2.0,-4.70 3.0,-4.16 4.0,-3.75 5.0,-3.49 6.0,-3.40 7.0,-3.49 8.0,-3.75 9.0,-4.16 10.0,-4.70 11.0,-5.33 12.0,-6.00 13.0,-6.67 14.0,-7.30 15.0,-7.84 16.0,-8.25 17.0,-8.51 18.0,-8.60 19.0,-8.51 20.0,-8.25 21.0,-7.84 22.0,-7.30 23.0,-6.67 24.0,-6.00 25.0,-5.33 26.0,-4.70 27.0,-4.16 28.0,-3.75 29.0,-3.49 30.0,-3.40 31.0,-3.49 32.0,-3.75 33.0,-4.16 34.0,-4.70 35.0,-5.33 36.0,-6.00 37.0,-6.67 38.0,-7.30 39.0,-7.84 40.0,-8.25 41.0,-8.51 42.0,-8.60 43.0,-8.51 44.0,-8.25 45.0,-7.84 46.0,-7.30 47.0,-6.67 48.0,-6.00 M0.0,-3.00 1.0,-3.67 2.0,-4.30 3.0,-4.84 4.0,-5.25 5.0,-5.51 6.0,-5.60 7.0,-5.51 8.0,-5.25 9.0,-4.84 10.0,-4.30 11.0,-3.67 12.0,-3.00 13.0,-2.33 14.0,-1.70 15.0,-1.16 16.0,-0.75 17.0,-0.49 18.0,-0.40 19.0,-0.49 20.0,-0.75 21.0,-1.16 22.0,-1.70 23.0,-2.33 24.0,-3.00 25.0,-3.67 26.0,-4.30 27.0,-4.84 28.0,-5.25 29.0,-5.51 30.0,-5.60 31.0,-5.51 32.0,-5.25 33.0,-4.84 34.0,-4.30 35.0,-3.67 36.0,-3.00 37.0,-2.33 38.0,-1.70 39.0,-1.16 40.0,-0.75 41.0,-0.49 42.0,-0.40 43.0,-0.49 44.0,-0.75 45.0,-1.16 46.0,-1.70 47.0,-2.33 48.0,-3.00 M0.0,0.00 1.0,0.67 2.0,1.30 3.0,1.84 4.0,2.25 5.0,2.51 6.0,2.60 7.0,2.51 8.0,2.25 9.0,1.84 10.0,1.30 11.0,0.67 12.0,0.00 13.0,-0.67 14.0,-1.30 15.0,-1.84 16.0,-2.25 17.0,-2.51 18.0,-2.60 19.0,-2.51 20.0,-2.25 21.0,-1.84 22.0,-1.30 23.0,-0.67 24.0,-0.00 25.0,0.67 26.0,1.30 27.0,1.84 28.0,2.25 29.0,2.51 30.0,2.60 31.0,2.51 32.0,2.25 33.0,1.84 34.0,1.30 35.0,0.67 36.0,0.00 37.0,-0.67 38.0,-1.30 39.0,-1.84 40.0,-2.25 41.0,-2.51 42.0,-2.60 43.0,-2.51 44.0,-2.25 45.0,-1.84 46.0,-1.30 47.0,-0.67 48.0,-0.00 M0.0,3.00 1.0,2.33 2.0,1.70 3.0,1.16 4.0,0.75 5.0,0.49 6.0,0.40 7.0,0.49 8.0,0.75 9.0,1.16 10.0,1.70 11.0,2.33 12.0,3.00 13.0,3.67 14.0,4.30 15.0,4.84 16.0,5.25 17.0,5.51 18.0,5.60 19.0,5.51 20.0,5.25 21.0,4.84 22.0,4.30 23.0,3.67 24.0,3.00 25.0,2.33 26.0,1.70 27.0,1.16 28.0,0.75 29.0,0.49 30.0,0.40 31.0,0.49 32.0,0.75 33.0,1.16 34.0,1.70 35.0,2.33 36.0,3.00 37.0,3.67 38.0,4.30 39.0,4.84 40.0,5.25 41.0,5.51 42.0,5.60 43.0,5.51 44.0,5.25 45.0,4.84 46.0,4.30 47.0,3.67 48.0,3.00 M0.0,6.00 1.0,6.67 2.0,7.30 3.0,7.84 4.0,8.25 5.0,8.51 6.0,8.60 7.0,8.51 8.0,8.25 9.0,7.84 10.0,7.30 11.0,6.67 12.0,6.00 13.0,5.33 14.0,4.70 15.0,4.16 16.0,3.75 17.0,3.49 18.0,3.40 19.0,3.49 20.0,3.75 21.0,4.16 22.0,4.70 23.0,5.33 24.0,6.00 25.0,6.67 26.0,7.30 27.0,7.84 28.0,8.25 29.0,8.51 30.0,8.60 31.0,8.51 32.0,8.25 33.0,7.84 34.0,7.30 35.0,6.67 36.0,6.00 37.0,5.33 38.0,4.70 39.0,4.16 40.0,3.75 41.0,3.49 42.0,3.40 43.0,3.49 44.0,3.75 45.0,4.16 46.0,4.70 47.0,5.33 48.0,6.00 M0.0,9.00 1.0,8.33 2.0,7.70 3.0,7.16 4.0,6.75 5.0,6.49 6.0,6.40 7.0,6.49 8.0,6.75 9.0,7.16 10.0,7.70 11.0,8.33 12.0,9.00 13.0,9.67 14.0,10.30 15.0,10.84 16.0,11.25 17.0,11.51 18.0,11.60 19.0,11.51 20.0,11.25 21.0,10.84 22.0,10.30 23.0,9.67 24.0,9.00 25.0,8.33 26.0,7.70 27.0,7.16 28.0,6.75 29.0,6.49 30.0,6.40 31.0,6.49 32.0,6.75 33.0,7.16 34.0,7.70 35.0,8.33 36.0,9.00 37.0,9.67 38.0,10.30 39.0,10.84 40.0,11.25 41.0,11.51 42.0,11.60 43.0,11.51 44.0,11.25 45.0,10.84 46.0,10.30 47.0,9.67 48.0,9.00 M0.0,12.00 1.0,12.67 2.0,13.30 3.0,13.84 4.0,14.25 5.0,14.51 6.0,14.60 7.0,14.51 8.0,14.25 9.0,13.84 10.0,13.30 11.0,12.67 12.0,12.00 13.0,11.33 14.0,10.70 15.0,10.16 16.0,9.75 17.0,9.49 18.0,9.40 19.0,9.49 20.0,9.75 21.0,10.16 22.0,10.70 23.0,11.33 24.0,12.00 25.0,12.67 26.0,13.30 27.0,13.84 28.0,14.25 29.0,14.51 30.0,14.60 31.0,14.51 32.0,14.25 33.0,13.84 34.0,13.30 35.0,12.67 36.0,12.00 37.0,11.33 38.0,10.70 39.0,10.16 40.0,9.75 41.0,9.49 42.0,9.40 43.0,9.49 44.0,9.75 45.0,10.16 46.0,10.70 47.0,11.33 48.0,12.00 M0.0,15.00 1.0,14.33 2.0,13.70 3.0,13.16 4.0,12.75 5.0,12.49 6.0,12.40 7.0,12.49 8.0,12.75 9.0,13.16 10.0,13.70 11.0,14.33 12.0,15.00 13.0,15.67 14.0,16.30 15.0,16.84 16.0,17.25 17.0,17.51 18.0,17.60 19.0,17.51 20.0,17.25 21.0,16.84 22.0,16.30 23.0,15.67 24.0,15.00 25.0,14.33 26.0,13.70 27.0,13.16 28.0,12.75 29.0,12.49 30.0,12.40 31.0,12.49 32.0,12.75 33.0,13.16 34.0,13.70 35.0,14.33 36.0,15.00 37.0,15.67 38.0,16.30 39.0,16.84 40.0,17.25 41.0,17.51 42.0,17.60 43.0,17.51 44.0,17.25 45.0,16.84 46.0,16.30 47.0,15.67 48.0,15.00 M0.0,18.00 1.0,18.67 2.0,19.30 3.0,19.84 4.0,20.25 5.0,20.51 6.0,20.60 7.0,20.51 8.0,20.25 9.0,19.84 10.0,19.30 11.0,18.67 12.0,18.00 13.0,17.33 14.0,16.70 15.0,16.16 16.0,15.75 17.0,15.49 18.0,15.40 19.0,15.49 20.0,15.75 21.0,16.16 22.0,16.70 23.0,17.33 24.0,18.00 25.0,18.67 26.0,19.30 27.0,19.84 28.0,20.25 29.0,20.51 30.0,20.60 31.0,20.51 32.0,20.25 33.0,19.84 34.0,19.30 35.0,18.67 36.0,18.00 37.0,17.33 38.0,16.70 39.0,16.16 40.0,15.75 41.0,15.49 42.0,15.40 43.0,15.49 44.0,15.75 45.0,16.16 46.0,16.70 47.0,17.33 48.0,18.00 M0.0,21.00 1.0,20.33 2.0,19.70 3.0,19.16 4.0,18.75 5.0,18.49 6.0,18.40 7.0,18.49 8.0,18.75 9.0,19.16 10.0,19.70 11.0,20.33 12.0,21.00 13.0,21.67 14.0,22.30 15.0,22.84 16.0,23.25 17.0,23.51 18.0,23.60 19.0,23.51 20.0,23.25 21.0,22.84 22.0,22.30 23.0,21.67 24.0,21.00 25.0,20.33 26.0,19.70 27.0,19.16 28.0,18.75 29.0,18.49 30.0,18.40 31.0,18.49 32.0,18.75 33.0,19.16 34.0,19.70 35.0,20.33 36.0,21.00 37.0,21.67 38.0,22.30 39.0,22.84 40.0,23.25 41.0,23.51 42.0,23.60 43.0,23.51 44.0,23.25 45.0,22.84 46.0,22.30 47.0,21.67 48.0,21.00 M0.0,24.00 1.0,24.67 2.0,25.30 3.0,25.84 4.0,26.25 5.0,26.51 6.0,26.60 7.0,26.51 8.0,26.25 9.0,25.84 10.0,25.30 11.0,24.67 12.0,24.00 13.0,23.33 14.0,22.70 15.0,22.16 16.0,21.75 17.0,21.49 18.0,21.40 19.0,21.49 20.0,21.75 21.0,22.16 22.0,22.70 23.0,23.33 24.0,24.00 25.0,24.67 26.0,25.30 27.0,25.84 28.0,26.25 29.0,26.51 30.0,26.60 31.0,26.51 32.0,26.25 33.0,25.84 34.0,25.30 35.0,24.67 36.0,24.00 37.0,23.33 38.0,22.70 39.0,22.16 40.0,21.75 41.0,21.49 42.0,21.40 43.0,21.49 44.0,21.75 45.0,22.16 46.0,22.70 47.0,23.33 48.0,24.00 M0.0,27.00 1.0,26.33 2.0,25.70 3.0,25.16 4.0,24.75 5.0,24.49 6.0,24.40 7.0,24.49 8.0,24.75 9.0,25.16 10.0,25.70 11.0,26.33 12.0,27.00 13.0,27.67 14.0,28.30 15.0,28.84 16.0,29.25 17.0,29.51 18.0,29.60 19.0,29.51 20.0,29.25 21.0,28.84 22.0,28.30 23.0,27.67 24.0,27.00 25.0,26.33 26.0,25.70 27.0,25.16 28.0,24.75 29.0,24.49 30.0,24.40 31.0,24.49 32.0,24.75 33.0,25.16 34.0,25.70 35.0,26.33 36.0,27.00 37.0,27.67 38.0,28.30 39.0,28.84 40.0,29.25 41.0,29.51 42.0,29.60 43.0,29.51 44.0,29.25 45.0,28.84 46.0,28.30 47.0,27.67 48.0,27.00 M0.0,30.00 1.0,30.67 2.0,31.30 3.0,31.84 4.0,32.25 5.0,32.51 6.0,32.60 7.0,32.51 8.0,32.25 9.0,31.84 10.0,31.30 11.0,30.67 12.0,30.00 13.0,29.33 14.0,28.70 15.0,28.16 16.0,27.75 17.0,27.49 18.0,27.40 19.0,27.49 20.0,27.75 21.0,28.16 22.0,28.70 23.0,29.33 24.0,30.00 25.0,30.67 26.0,31.30 27.0,31.84 28.0,32.25 29.0,32.51 30.0,32.60 31.0,32.51 32.0,32.25 33.0,31.84 34.0,31.30 35.0,30.67 36.0,30.00 37.0,29.33 38.0,28.70 39.0,28.16 40.0,27.75 41.0,27.49 42.0,27.40 43.0,27.49 44.0,27.75 45.0,28.16 46.0,28.70 47.0,29.33 48.0,30.00 M0.0,33.00 1.0,32.33 2.0,31.70 3.0,31.16 4.0,30.75 5.0,30.49 6.0,30.40 7.0,30.49 8.0,30.75 9.0,31.16 10.0,31.70 11.0,32.33 12.0,33.00 13.0,33.67 14.0,34.30 15.0,34.84 16.0,35.25 17.0,35.51 18.0,35.60 19.0,35.51 20.0,35.25 21.0,34.84 22.0,34.30 23.0,33.67 24.0,33.00 25.0,32.33 26.0,31.70 27.0,31.16 28.0,30.75 29.0,30.49 30.0,30.40 31.0,30.49 32.0,30.75 33.0,31.16 34.0,31.70 35.0,32.33 36.0,33.00 37.0,33.67 38.0,34.30 39.0,34.84 40.0,35.25 41.0,35.51 42.0,35.60 43.0,35.51 44.0,35.25 45.0,34.84 46.0,34.30 47.0,33.67 48.0,33.00 M0.0,36.00 1.0,36.67 2.0,37.30 3.0,37.84 4.0,38.25 5.0,38.51 6.0,38.60 7.0,38.51 8.0,38.25 9.0,37.84 10.0,37.30 11.0,36.67 12.0,36.00 13.0,35.33 14.0,34.70 15.0,34.16 16.0,33.75 17.0,33.49 18.0,33.40 19.0,33.49 20.0,33.75 21.0,34.16 22.0,34.70 23.0,35.33 24.0,36.00 25.0,36.67 26.0,37.30 27.0,37.84 28.0,38.25 29.0,38.51 30.0,38.60 31.0,38.51 32.0,38.25 33.0,37.84 34.0,37.30 35.0,36.67 36.0,36.00 37.0,35.33 38.0,34.70 39.0,34.16 40.0,33.75 41.0,33.49 42.0,33.40 43.0,33.49 44.0,33.75 45.0,34.16 46.0,34.70 47.0,35.33 48.0,36.00 M0.0,39.00 1.0,38.33 2.0,37.70 3.0,37.16 4.0,36.75 5.0,36.49 6.0,36.40 7.0,36.49 8.0,36.75 9.0,37.16 10.0,37.70 11.0,38.33 12.0,39.00 13.0,39.67 14.0,40.30 15.0,40.84 16.0,41.25 17.0,41.51 18.0,41.60 19.0,41.51 20.0,41.25 21.0,40.84 22.0,40.30 23.0,39.67 24.0,39.00 25.0,38.33 26.0,37.70 27.0,37.16 28.0,36.75 29.0,36.49 30.0,36.40 31.0,36.49 32.0,36.75 33.0,37.16 34.0,37.70 35.0,38.33 36.0,39.00 37.0,39.67 38.0,40.30 39.0,40.84 40.0,41.25 41.0,41.51 42.0,41.60 43.0,41.51 44.0,41.25 45.0,40.84 46.0,40.30 47.0,39.67 48.0,39.00 M0.0,42.00 1.0,42.67 2.0,43.30 3.0,43.84 4.0,44.25 5.0,44.51 6.0,44.60 7.0,44.51 8.0,44.25 9.0,43.84 10.0,43.30 11.0,42.67 12.0,42.00 13.0,41.33 14.0,40.70 15.0,40.16 16.0,39.75 17.0,39.49 18.0,39.40 19.0,39.49 20.0,39.75 21.0,40.16 22.0,40.70 23.0,41.33 24.0,42.00 25.0,42.67 26.0,43.30 27.0,43.84 28.0,44.25 29.0,44.51 30.0,44.60 31.0,44.51 32.0,44.25 33.0,43.84 34.0,43.30 35.0,42.67 36.0,42.00 37.0,41.33 38.0,40.70 39.0,40.16 40.0,39.75 41.0,39.49 42.0,39.40 43.0,39.49 44.0,39.75 45.0,40.16 46.0,40.70 47.0,41.33 48.0,42.00 M0.0,45.00 1.0,44.33 2.0,43.70 3.0,43.16 4.0,42.75 5.0,42.49 6.0,42.40 7.0,42.49 8.0,42.75 9.0,43.16 10.0,43.70 11.0,44.33 12.0,45.00 13.0,45.67 14.0,46.30 15.0,46.84 16.0,47.25 17.0,47.51 18.0,47.60 19.0,47.51 20.0,47.25 21.0,46.84 22.0,46.30 23.0,45.67 24.0,45.00 25.0,44.33 26.0,43.70 27.0,43.16 28.0,42.75 29.0,42.49 30.0,42.40 31.0,42.49 32.0,42.75 33.0,43.16 34.0,43.70 35.0,44.33 36.0,45.00 37.0,45.67 38.0,46.30 39.0,46.84 40.0,47.25 41.0,47.51 42.0,47.60 43.0,47.51 44.0,47.25 45.0,46.84 46.0,46.30 47.0,45.67 48.0,45.00 M0.0,48.00 1.0,48.67 2.0,49.30 3.0,49.84 4.0,50.25 5.0,50.51 6.0,50.60 7.0,50.51 8.0,50.25 9.0,49.84 10.0,49.30 11.0,48.67 12.0,48.00 13.0,47.33 14.0,46.70 15.0,46.16 16.0,45.75 17.0,45.49 18.0,45.40 19.0,45.49 20.0,45.75 21.0,46.16 22.0,46.70 23.0,47.33 24.0,48.00 25.0,48.67 26.0,49.30 27.0,49.84 28.0,50.25 29.0,50.51 30.0,50.60 31.0,50.51 32.0,50.25 33.0,49.84 34.0,49.30 35.0,48.67 36.0,48.00 37.0,47.33 38.0,46.70 39.0,46.16 40.0,45.75 41.0,45.49 42.0,45.40 43.0,45.49 44.0,45.75 45.0,46.16 46.0,46.70 47.0,47.33 48.0,48.00 M0.0,51.00 1.0,50.33 2.0,49.70 3.0,49.16 4.0,48.75 5.0,48.49 6.0,48.40 7.0,48.49 8.0,48.75 9.0,49.16 10.0,49.70 11.0,50.33 12.0,51.00 13.0,51.67 14.0,52.30 15.0,52.84 16.0,53.25 17.0,53.51 18.0,53.60 19.0,53.51 20.0,53.25 21.0,52.84 22.0,52.30 23.0,51.67 24.0,51.00 25.0,50.33 26.0,49.70 27.0,49.16 28.0,48.75 29.0,48.49 30.0,48.40 31.0,48.49 32.0,48.75 33.0,49.16 34.0,49.70 35.0,50.33 36.0,51.00 37.0,51.67 38.0,52.30 39.0,52.84 40.0,53.25 41.0,53.51 42.0,53.60 43.0,53.51 44.0,53.25 45.0,52.84 46.0,52.30 47.0,51.67 48.0,51.00\"/></pattern></defs><rect class=\"ds-found\" x=\"2\" y=\"2\" width=\"100\" height=\"22\"/><text class=\"ds-halo\" x=\"10\" y=\"18\">Idris Quist</text><text x=\"10\" y=\"18\">Idris Quist</text><rect x=\"115\" y=\"2\" width=\"100\" height=\"22\" fill=\"#fff\"/><rect x=\"115\" y=\"2\" width=\"100\" height=\"22\" fill=\"url(#ds-tint)\" opacity=\"0.3\"/><rect class=\"ds-frame\" x=\"115\" y=\"2\" width=\"100\" height=\"22\"/><text class=\"ds-halo\" x=\"123\" y=\"18\">Idris Quist</text><text x=\"123\" y=\"18\">Idris Quist</text><rect x=\"228\" y=\"2\" width=\"100\" height=\"22\" fill=\"#8fabc5\"/><rect x=\"228\" y=\"2\" width=\"100\" height=\"22\" fill=\"url(#ds-tint)\"/><rect class=\"ds-frame\" x=\"228\" y=\"2\" width=\"100\" height=\"22\"/></svg>",
+      "css": ".ds-lines { fill: none; stroke: var(--ink); stroke-width: 1.5; } .ds-found { fill: var(--label-soft); stroke: var(--label); stroke-width: 1.5; } .ds-frame { fill: none; stroke: var(--ink); stroke-width: 1.5; } .ds-frame:hover { stroke-width: 3; } .ds-mark text { fill: var(--label); font-family: var(--font); font-size: 15px; font-weight: 650; } .ds-mark .ds-halo { stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Inside of the Envelope",
+    "overview": "Banks print a dense pattern on the inside of their envelopes so that nobody can read the letter by holding it to the light. A black bar drawn on a PDF is an envelope without that pattern. Underink holds the page to the light, shows the words that come through, and puts the pattern over what has to go.\n\nThe interface is made of three flat materials. The header is envelope blue, printed with the pattern. The desk under the page is the pale inside of the envelope. The page and the panel are white paper. An orange red, taken from the label on a registered letter, warns about what can still be read.\n\nIt is a work tool for people who are not PDF experts. The page has the middle of the screen, the list of hidden words stands beside it, and the button for the next step stays at the foot of the panel. Rows are compact and separated by thin lines. Everything is said in words, and colour and pattern support them.",
+    "keyCharacteristics": [
+      "One blue for the header, the controls in use and the marks.",
+      "A real line pattern, used only for the envelope and for what is marked.",
+      "One warm colour, kept for warnings about what can be read.",
+      "One type family with even figures.",
+      "Corners of 2 px, thin lines, and one shadow, under the page."
+    ],
+    "rules": [
+      {
+        "name": "The Registered Label Rule",
+        "body": "Orange red warns about what can be read or could not be checked. It is never the colour of a button, a selection or an ornament. A file that cannot be opened is reported in white on deep ink, because it is another kind of problem.",
+        "section": "colors"
+      },
+      {
+        "name": "The Marked Turns Blue Rule",
+        "body": "When a hidden word is marked, its row in the panel changes from orange to ordinary text and its button takes the pattern. On the page the frame changes from orange to blue. The word itself stays orange as long as the page is held to the light.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "There is no second typeface. The words shown through the bars are set in Radio Canada too, at the height and width of the hidden text, so they are not mistaken for the type of the document.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Rule",
+        "body": "Headings, labels and buttons are written as ordinary sentences or plain verbs, in sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Shadow Rule",
+        "body": "Only the large page has a shadow. Panels, buttons, rows, small pages and message bands have none.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Tint Means Covered Rule",
+        "body": "The pattern appears on the envelope (the header and the drop sheet) and on what is marked (the mark on the page and its button). It is not a texture for panels, empty areas or the main button.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep orange red (`label`) for what can still be read or could not be checked.",
+      "Do cover what is marked with the pattern from `web/src/lib/tint.ts`, and keep it tied to that meaning.",
+      "Do say every state in words or with a spoken name as well as with colour.",
+      "Do keep the button for the next step in the foot of the panel, with nothing else on its line.",
+      "Do use the 2px corner (`--r`) on every control and leave paper and bands square.",
+      "Do give controls a height of 44px on screens up to 860px wide.",
+      "Do show changes at once when the reader has asked for less motion."
+    ],
+    "donts": [
+      "Don't use a shield, a padlock or a green badge, and don't write that a file is safe. Say what was looked for and what was found.",
+      "Don't give a second surface a shadow. The page has the only one.",
+      "Don't use the pattern as decoration on panels or on the main button.",
+      "Don't add a second typeface or a second warm colour.",
+      "Don't set the marks or the words on the page in black. Solid black is for what has been cut."
+    ]
+  }
+}
