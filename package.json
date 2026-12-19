@@ -1,0 +1,17 @@
+{
+  "name": "underink",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "core",
+    "web"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev": "npm run dev -w web"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
