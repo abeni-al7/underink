@@ -1,0 +1,21 @@
+:root {
+  /* Envelope ink, and the pale inside of the envelope. */
+  --ink: #17406b;
+  --ink-deep: #0f2d4d;
+  --ink-soft: #d3dfea;
+  --desk: #dfe7ee;
+  --desk-line: #b4c4d3;
+  --paper: #fff;
+  --text: #10202e;
+  --text-2: #46596b;
+  /* The label of a registered letter. It means one thing: this can still be read. */
+  --label: #b93a10;
+  --label-soft: #fdeee7;
+  --focus: #0f2d4d;
+  --r: 2px;
+  --font: 'Radio Canada Variable', 'Radio Canada', 'Segoe UI', sans-serif;
+  --s-small: 0.8125rem;
+  --s-body: 0.9375rem;
+  --s-head: 1.1875rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
