@@ -29,7 +29,7 @@ export function App() {
   useEffect(() => {
     const el = desk.current
     if (!el) return
-    const watch = new ResizeObserver(() => setRoom(el.clientWidth))
+    const watch = new ResizeObserver(([e]) => setRoom(e!.contentRect.width))
     watch.observe(el)
     return () => watch.disconnect()
   }, [])
@@ -82,12 +82,12 @@ export function App() {
   }, [found, marks])
 
   const showCopy = side === 'copy' && !!copy
-  const width = Math.round(Math.min(760, Math.max(260, room - 48)) * ZOOMS[zoom]!)
+  const width = Math.round(Math.min(760, Math.max(260, room)) * ZOOMS[zoom]!)
   const summary = !marks.length ? 'Nothing is marked yet' : `${many(marks.length, 'place')} marked${byPage.open.size ? `, ${[...byPage.open.values()].reduce((a, b) => a + b, 0)} hidden left as they are` : ''}`
 
   return (
     <div
-      className={dropping ? 'app dropping' : 'app'}
+      className="app"
       onDragOver={(e) => {
         e.preventDefault()
         setDropping(true)
@@ -113,7 +113,7 @@ export function App() {
       </header>
 
       {fault && (
-        <div className="fault" role="alert">
+        <div className="band" role="alert">
           <TriangleAlert aria-hidden size={20} />
           <p>{fault}</p>
           <button type="button" aria-label="Close this message" onClick={state.hush}>
@@ -121,7 +121,7 @@ export function App() {
           </button>
         </div>
       )}
-      {locked && <Locked name={locked.name} wrong={locked.wrong} onTry={state.unlock} onLeave={state.forget} />}
+      {locked && !fault && <Locked name={locked.name} wrong={locked.wrong} onTry={state.unlock} onLeave={state.forget} />}
 
       <main className={!file ? 'bare' : file.pages.length > 1 ? '' : 'single'}>
         {file && file.pages.length > 1 && <Pages reader={showCopy ? copy.reader : file.reader} count={file.pages.length} now={page} open={byPage.open} marked={byPage.marked} onGo={go} />}

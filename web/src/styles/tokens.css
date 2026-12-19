@@ -8,7 +8,7 @@
   --paper: #fff;
   --text: #10202e;
   --text-2: #46596b;
-  /* The label of a registered letter. It means one thing: this can still be read. */
+  /* The label of a registered letter. It means: this can still be read, or nobody could check it. */
   --label: #b93a10;
   --label-soft: #fdeee7;
   --focus: #0f2d4d;

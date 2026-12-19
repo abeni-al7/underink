@@ -77,6 +77,13 @@ await n.goto(url)
 await n.getByRole('alert').waitFor()
 await shot(n, 'desktop-empty')
 
+await d.getByRole('button', { name: 'Copy', exact: true }).waitFor()
+await d.locator('.checks > li').first().evaluate((li) => {
+  li.className = 'fault'
+  li.querySelector('p').textContent = 'Under the bars a second reader still finds: \u201cSolvang\u201d on page 2.'
+})
+await d.locator('.lists').evaluate((e) => (e.scrollTop = 0))
+await shot(d, 'desktop-not-passed')
 await n.unroute('**/example.pdf')
 let free
 await n.route('**/example.pdf', async (r) => (await new Promise((go) => (free = go)), r.continue()))

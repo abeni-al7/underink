@@ -118,7 +118,7 @@ header :focus-visible {
   outline-color: #fff;
 }
 
-.fault {
+.band {
   grid-row: 2;
   display: flex;
   align-items: center;
@@ -127,14 +127,14 @@ header :focus-visible {
   background: var(--ink-deep);
   color: #fff;
 }
-.fault > svg {
+.band > svg {
   flex: none;
 }
-.fault p {
+.band p {
   flex: 1;
   max-width: 90ch;
 }
-.fault > button:last-child {
+.band > button:last-child {
   display: grid;
   flex: none;
   place-items: center;
@@ -142,7 +142,7 @@ header :focus-visible {
   height: 44px;
   margin-left: auto;
 }
-.fault :focus-visible {
+.band :focus-visible {
   outline-color: #fff;
 }
 .locked {
@@ -503,7 +503,12 @@ small {
   height: 44px;
   color: var(--text-2);
 }
-.off:hover {
+.off:disabled,
+.quiet:disabled,
+.option:has(:disabled) {
+  opacity: 0.6;
+}
+.off:hover:not(:disabled) {
   background: var(--ink-soft);
   color: var(--text);
 }
@@ -515,7 +520,7 @@ small {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.quiet:hover {
+.quiet:hover:not(:disabled) {
   text-decoration-thickness: 2px;
 }
 .title .quiet {
@@ -788,6 +793,18 @@ h2 {
   .quiet,
   .toggle {
     min-height: 44px;
+  }
+}
+/* A tablet is as wide as a small laptop, and is used with a finger. */
+@media (pointer: coarse) {
+  .tools button,
+  .seg button,
+  .toggle,
+  .quiet {
+    min-height: 44px;
+  }
+  .tools button.tool {
+    min-width: 44px;
   }
 }
 @media (max-width: 480px) {
