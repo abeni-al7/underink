@@ -416,6 +416,8 @@ export async function cutPage(doc: PDFDocument, at: PDFPage, page: Page, regions
 
   const lines = stretches(page.glyphs.filter((g) => g.show.sheet.note === undefined), cut)
   const moved: Box[] = []
+  /** Letters of a string that stand in no line with a cut, and have been written again already. */
+  const again = new Set<Glyph>()
   for (const parts of lines) {
     const first = parts[0]!.g
     const em = emOf(first)
@@ -439,11 +441,12 @@ export async function cutPage(doc: PDFDocument, at: PDFPage, page: Page, regions
     for (const op of ops) if (!edits.has(op)) edits.set(op, { drop: true })
     const home = first.show.op
     const before = edits.get(home)
-    const others = rest.filter((g) => !lines.some((l) => l !== parts && l.some((p) => p.g === g)))
+    const others = rest.filter((g) => !again.has(g) && !lines.some((l) => l !== parts && l.some((p) => p.g === g)))
+    for (const g of others) again.add(g)
     const extra = others.map((g) => writeLine({ parts: [{ g, along: 0, across: 0 }], bars: [], kept: true }, g, first.show) ?? '').join('')
     const s = first.show
     const restore = `${s.paint} ${stateOf(s)} ${n(s.letter)} Tc ${n(s.word)} Tw ${n(s.rise)} Ts`
-    edits.set(home, { text: `${before && 'text' in before ? before.text : ''}${text ?? ''}${extra}${restore}` })
+    edits.set(home, { text: `${before && 'text' in before ? `${before.text}\n` : ''}${text ?? ''}${extra}${restore}` })
   }
 
   // Shapes: the bar that was there, its pattern, lines and outlines of letters inside of the region.

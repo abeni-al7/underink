@@ -165,6 +165,20 @@ describe('cutting', () => {
     expect((await textOf(r.bytes))[0]).not.toContain('Olga')
   })
 
+  test('two columns in one string, each with a cut word: the rest of both stays', async () => {
+    const s = await sheet()
+    s.page.drawText('x', { x: 1, y: 1, size: 1, font: s.font })
+    const name = s.page.node.Resources()!.lookup(PDFName.of('Font'), PDFDict).keys()[0]!
+    s.page.node.addContentStream(s.doc.context.register(s.doc.context.stream(`BT ${name} 12 Tf 40 200 Td [(Paid to Nora Lind today) -4000 (Rest for Emil Krantz later) -4000 (Third)] TJ ET`)))
+    const bytes = await save(s.doc)
+    const r = await redact(bytes, await marks(bytes, 'Lind', 'Krantz'), how(bytes))
+    expect((await textOf(r.bytes))[0]!.match(/Third/g)).toHaveLength(1)
+    const left = (await textOf(r.bytes))[0]!.replace(/\s+/g, ' ')
+    for (const part of ['Paid to Nora', 'today', 'Rest for Emil', 'later']) expect(left).toContain(part)
+    // Commands that run into each other would be none that a PDF knows.
+    for (const o of readOps(new TextEncoder().encode(await drawing(r.bytes)))) expect(o.op).not.toMatch(/[a-zA-Z][2-9]|[a-zA-Z]0$/)
+  })
+
   test('a letterhead that several pages share is only changed on the page that was marked', async () => {
     const s = await sheet()
     const inner = await sheet([200, 40])
